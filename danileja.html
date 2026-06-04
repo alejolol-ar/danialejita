@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danileja Scubacat | Vision Artificial en el Navegador</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Screen Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Cargando Inteligencia Artificial para Danileja...</div>
+  </div>
+
+  <!-- Background Animated Water Bubbles -->
+  <div class="bubble-bg" id="bubbleBg"></div>
+
+  <div class="app-container">
+    
+    <!-- Hero Header -->
+    <header class="glass-panel">
+      <h1>🐈‍⬛ DANILEJA SCUBACAT 🤿</h1>
+      <p class="subtitle">Control gestual mediante visión artificial por cámara web en tiempo real</p>
+    </header>
+
+    <!-- Status HUD Dashboard -->
+    <section class="status-hud">
+      <div class="hud-item glass-panel">
+        <div class="hud-icon">🧠</div>
+        <div class="hud-details">
+          <h3>Modelo AI</h3>
+          <div class="hud-value" id="modelStatusVal">
+            <span class="badge loading"></span> Cargando...
+          </div>
+        </div>
+      </div>
+      <div class="hud-item glass-panel">
+        <div class="hud-icon">🎥</div>
+        <div class="hud-details">
+          <h3>Cámara</h3>
+          <div class="hud-value" id="cameraStatusVal">
+            <span class="badge inactive"></span> Apagada
+          </div>
+        </div>
+      </div>
+      <div class="hud-item glass-panel">
+        <div class="hud-icon">✋</div>
+        <div class="hud-details">
+          <h3>Gesto Detectado</h3>
+          <div class="hud-value" id="gestureStatusVal">Ninguno</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace Grid -->
+    <main class="workspace-grid">
+      
+      <!-- Video Player (Left Panel) -->
+      <section class="card glass-panel">
+        <div class="card-title">
+          Reproductor Scubacat (Danileja)
+          <span id="playerStateText">Apagado</span>
+        </div>
+        
+        <div class="viewport-container" id="videoViewport">
+          <!-- Standby Screen Overlay -->
+          <div class="standby-screen" id="standbyScreen">
+            <div class="standby-icon">🐠</div>
+            <div class="standby-text">
+              <h3>Standby</h3>
+              <p>Haz un <strong>Puño</strong> (✊) frente a la cámara para iniciar el video.</p>
+            </div>
+          </div>
+          
+          <!-- Cat Video -->
+          <video class="viewport-media" id="catVideo" loop playsinline>
+            <source src="gato.mp4" type="video/mp4">
+            Tu navegador no soporta reproducción de video.
+          </video>
+        </div>
+
+        <!-- Extra Video Settings -->
+        <div class="sim-controls">
+          <div class="sim-info">
+            Estilo de control: Puño inicia, Palma detiene.
+          </div>
+          <button id="toggleWebcamBtn">📷 Encender Cámara</button>
+        </div>
+      </section>
+
+      <!-- Webcam / Tracking Feed (Right Panel) -->
+      <section class="card glass-panel">
+        <div class="card-title">
+          Monitoreo de Cámara
+          <span id="fpsCounter">-- FPS</span>
+        </div>
+        
+        <div class="viewport-container" id="cameraViewport">
+          <!-- Live Camera Video Stream -->
+          <video class="viewport-media webcam-feed" id="webcam" autoplay playsinline muted></video>
+          <!-- Canvas Overlay for MediaPipe Skeleton joints -->
+          <canvas class="webcam-canvas" id="canvasOverlay"></canvas>
+        </div>
+
+        <!-- Control simulation for users without webcams -->
+        <div class="sim-controls">
+          <div class="sim-info">
+            ¿Sin cámara? Simular gestos:
+          </div>
+          <div class="btn-group">
+            <button class="btn-fist" id="simFistBtn">✊ Puño (Play)</button>
+            <button class="btn-palm" id="simPalmBtn">✋ Palma (Stop)</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- User Gesture Instructions Grid -->
+    <section class="guide-card glass-panel">
+      <div class="guide-step">
+        <div class="step-num">✊</div>
+        <div class="step-text">
+          <h4>Gesto de Puño</h4>
+          <p>Cierra tu mano. Cuando todos los dedos estén contraídos hacia tu muñeca, el video del gato submarino se activará y reproducirá.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="step-num">✋</div>
+        <div class="step-text">
+          <h4>Gesto de Palma</h4>
+          <p>Extiende tu mano completamente. Al estirar tus dedos hacia arriba, el video se detendrá y se ocultará automáticamente.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Logger Console -->
+    <section class="logger-panel glass-panel">
+      <div class="logger-header">
+        <h2>Registro de Eventos en Tiempo Real (Danileja)</h2>
+        <button id="clearLogsBtn" style="padding: 6px 12px; font-size: 0.8rem;">Limpiar</button>
+      </div>
+      <div class="logger-console" id="logConsole">
+        <div class="log-entry system">
+          <span class="log-time">[00:00:00]</span>
+          <span class="log-msg">Sistema de eventos inicializado para Danileja. Esperando al modelo AI...</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Load MediaPipe Tasks Vision and custom app logic -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
